@@ -1,14 +1,14 @@
-# Read This First
+## Read This First
 
 This program is free software; you can redistribute it and/or modify it under the terms of The BSD 3-Clause License.
 
 This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See [The BSD 3-Clause License](https://opensource.org/licenses/BSD-3-Clause) for more details.
 
-# Read This Second
+## Read This Second
 
 Please note that we do not have the resources to provide consulting help for installing, compiling, or running the code. Feedback and contributions are welcome, but please understand that we may not be able to respond to everything because of limited resources.
 
-# Download the Latest Distribution
+## Download the Latest Distribution
 
 The latest public version will be distributed on the [Github repository](https://github.com/jmpittard/arwenSimplePLMDE). You can download the code from the repository using any Git client. To download the code using the standard git clone, type:
 
