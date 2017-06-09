@@ -10,4 +10,5 @@
 ### User Guide
 
 * [Configuring](https://github.com/jmpittard/arwenSimplePLMDE/wiki/Configuring)
+* [Compiling](https://github.com/jmpittard/arwenSimplePLMDE/wiki/Compiling)
 * [Overview](https://github.com/jmpittard/arwenSimplePLMDE/wiki/Overview)

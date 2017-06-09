@@ -99,7 +99,7 @@ which case set ```tprin1d``` etc. to a large value (e.g. 1.0e99) to
 avoid output), or to occur after a set time interval (in
 which case set ```nprin1d``` etc. to a large value (e.g. 1e7) to
 avoid output). The simulation will continue to run until it has taken
-```ncycend``` steps or the simulation time, ```t``` reaches
+```ncycend``` steps or the simulation time, ```t```, reaches
 ```endtime```. As the simulation runs it will output the step number,
 the time and timestep every ```ncycshow``` steps.
 
