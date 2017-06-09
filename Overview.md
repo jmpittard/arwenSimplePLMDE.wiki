@@ -14,13 +14,18 @@ specified by ```iqmax```. A layer of "ghost" cells surrounds the
 "real" cells on the grid. This layer is two cells thick, and is
 necessary for handling the flow conditions at the grid
 boundaries. Hence the full grid (including ghost cells) has dimensions
-```imaxd * jmaxd * kmaxd```. ```imaxd = imax + 2*nghost```. For 1D
-calculations the user must set ```jmaxd = 0``` and ```kmaxd =
-0```. For 2D calculations the user must set ```kmaxd =
-0```.
+```imaxd * jmaxd * kmaxd``` where ```imaxd = imax + 2*nghost``` and
+nghost is the number of ghost cells at each boundary (2). For 1D
+calculations the user must set ```jmaxd = 0``` and ```kmaxd = 0```.
+For 2D calculations the user must set ```kmaxd = 0```. Otherwise they are set so that ```jmaxd = jmax + 2*nghost``` and ```kmaxd = kmax + 2*nghost```.
 
 The full grid (including ghost cells) is stored in the 4D array
-```P0[iqmax][kmaxd][jmaxd][imaxd]``` which is specified in grid.h.
+
+```
+P0[iqmax][kmaxd][jmaxd][imaxd]
+```
+
+which is specified in grid.h.
 The extent of the grid is set by values for ```xmin```, ```xmax```,
 ```ymin```, ```ymax```, ```zmin``` and ```zmax```. Left-edge coordinate values
 for the cells are stored in the arrays ```zxa```, ```zya``` and
@@ -48,5 +53,5 @@ iqu0  | 1st velocity component
 iqu0+1 | 2nd velocity component (if NDIM > 1)
 iqu0+2 | 3rd velocity component (if NDIM > 2)
 iqe | pressure
-iqal0 | 1st advected scalar
+iqal0 | first advected scalar
 iqal0+smax | last advected scalar
