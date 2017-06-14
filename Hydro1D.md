@@ -14,7 +14,12 @@ This is a step-by-step introduction to run the 1D Sod shock tube test problem wi
 > make clean
 ```
 
-3. Build the code. The executable file will be created in the Arwen directory.
+3. Build the code. The executable file will be created in the Arwen
+   directory. The 1D Sod shock tube problem is the default problem. A
+   region of high pressure on the left of the grid abuts a region of
+   lower pressure. To the left of the interface the density and
+   pressure are both unity, while to the right they are 0.125 and 0.1
+   respectively. The grid has 100 cells and spans from x=0 to x=1.0.
 
 ```
 > make
