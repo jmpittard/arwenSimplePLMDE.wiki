@@ -105,6 +105,9 @@ Create an mp4 movie file from the .png files using ffmpeg:
 ffmpeg -r 25 -i sod_2d_pre_%04d.png -vcodec h264 -y -pix_fmt yuv420p sod_2d_pre.mp4
 ```
 
-<video src="sod_2d_pre.mp4" poster="sod_2d_pre_0000.png" width="604"
-height="568" controls preload></video>
+<video src="sod_2d_pre.mp4" poster="sod_2d_pre_0000.png" width="604" height="568" controls preload></video>
 
+
+### 2D Sod Shock Tube
+
+![CWB 2D density image](cwb_2d_rho_0010.png)
