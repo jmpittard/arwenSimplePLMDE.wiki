@@ -97,6 +97,8 @@ inherent in the code the flow will eventually damp, if run for long enough.
 convert -delay 0 -loop 0 sod_2d_pre_*.png sod_2d_pre.gif
 ```
 
+![Animated gif of SOD 2D pressure evolution](sod_2d_pre.gif)
+
 Create an mp4 movie file from the .png files using ffmpeg:
 
 ```
@@ -105,3 +107,4 @@ ffmpeg -r 25 -i sod_2d_pre_%04d.png -vcodec h264 -y -pix_fmt yuv420p sod_2d_pre.
 
 <video src="sod_2d_pre.mp4" poster="sod_2d_pre_0000.png" width="604"
 height="568" controls preload></video>
+
