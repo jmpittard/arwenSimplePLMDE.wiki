@@ -97,7 +97,8 @@ inherent in the code the flow will eventually damp, if run for long enough.
 convert -delay 0 -loop 0 sod_2d_pre_*.png sod_2d_pre.gif
 ```
 
-![Animated gif of SOD 2D pressure evolution](sod_2d_pre.gif)
+<!-- ![Animated gif of SOD 2D pressure evolution](sod_2d_pre.gif) -->
+![SOD 2D pressure evolution](sod_2d_pre_0054.png)
 
 Create an mp4 movie file from the .png files using ffmpeg:
 
@@ -105,13 +106,16 @@ Create an mp4 movie file from the .png files using ffmpeg:
 ffmpeg -r 25 -i sod_2d_pre_%04d.png -vcodec h264 -y -pix_fmt yuv420p sod_2d_pre.mp4
 ```
 
-[comment]: # (<video src="sod_2d_pre.mp4" poster="sod_2d_pre_0000.png" width="604" height="568" controls preload></video>)
+<!-- [comment]: # (<video src="sod_2d_pre.mp4" -->
+<!-- poster="sod_2d_pre_0000.png" width="604" height="568" controls -->
+<!-- preload></video>) -->
 
 
-[comment]: # ([youtube link:](https://youtu.be/lZtHi5yg_a4))
+<!-- [comment]: # ([youtube link:](https://youtu.be/lZtHi5yg_a4)) -->
 
 
-[comment]: # ([![Alt text](https://img.youtube.com/vi/lZtHi5yg_a4/0.jpg)](https://www.youtube.com/watch?v=lZtHi5yg_a4))
+<!-- [comment]: # -->
+<!-- ([![Alt text](https://img.youtube.com/vi/lZtHi5yg_a4/0.jpg)](https://www.youtube.com/watch?v=lZtHi5yg_a4)) -->
 
 
 ### 2D Colliding Winds Binary
@@ -226,4 +230,8 @@ The following density structure is obtained.
 
 ![CWB 2D density image](cwb_2d_rho_0100.png)
 
+Create an .mp4 file of the evolution:
 
+```
+ffmpeg -r 25 -i cwb_2d_rho_%04d.png -vcodec h264 -y -pix_fmt yuv420p cwb_2d_rho.mp4
+```
