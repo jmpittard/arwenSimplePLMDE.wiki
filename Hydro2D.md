@@ -105,12 +105,123 @@ Create an mp4 movie file from the .png files using ffmpeg:
 ffmpeg -r 25 -i sod_2d_pre_%04d.png -vcodec h264 -y -pix_fmt yuv420p sod_2d_pre.mp4
 ```
 
-<video src="sod_2d_pre.mp4" poster="sod_2d_pre_0000.png" width="604" height="568" controls preload></video>
+[comment]: # (<video src="sod_2d_pre.mp4" poster="sod_2d_pre_0000.png" width="604" height="568" controls preload></video>)
 
-[youtube link:](https://youtu.be/lZtHi5yg_a4)
+[comment]: # ([youtube link:](https://youtu.be/lZtHi5yg_a4))
 
-[![Alt text](https://img.youtube.com/vi/lZtHi5yg_a4/0.jpg)](https://www.youtube.com/watch?v=lZtHi5yg_a4)
+[comment]: # ([![Alt text](https://img.youtube.com/vi/lZtHi5yg_a4/0.jpg)](https://www.youtube.com/watch?v=lZtHi5yg_a4))
+
 
 ### 2D Colliding Winds Binary
 
-![CWB 2D density image](cwb_2d_rho_0010.png)
+This is a step-by-step introduction to run the 2D colliding winds
+binary (CWB) test problem with Arwen. For simplicity, the GNU C++ compiler (default) is used. If you want to use another compiler, see [Configuring](Configuring).
+
+1. Move into the Arwen code directory.
+
+```
+> cd arwenSimplePLMDE
+```
+
+2. Edit the code so that the variables/parameters have the values
+   indicated. The grid has axisymmetry so the calculation is
+   cylindrically symmetric. Two identical winds are introduced which
+   collide and produce a wind collision region (WCR) which is high
+   pressured. The gas in the WCR flows away from the line of centres.
+   All grid boundaries allow outflow except the r=0 boundary. The grid contains 200x200 cells over a size
+   z=[-1.0e12,1.0e12] cm, r=[0.0,2.0e12] cm.
+   
+In constants.h:
+
+```
+#define NDIM 2                // First, define the number of dimensions
+
+const int imax = 200;         // number of zones in 1st direction
+const int jmax = 200;         // number of zones in 2nd direction
+```
+
+In setup() in setup.cpp:
+
+```
+  problem = "CWB";
+
+  // 2D ZRP
+  lg.geom = "ZRP";
+  lg.ngeomx = 0;
+  lg.ngeomy = 1;
+  lg.ngeomz = 3;
+  
+  lg.nleftx = 1; 
+  lg.nlefty = 0;
+  lg.nleftz = 0;
+
+  lg.nrightx = 1;
+  lg.nrighty = 1;
+  lg.nrightz = 0;
+  
+  lg.xmin = -1.0e12;
+  lg.xmax = 1.0e12;
+  lg.ymin = 0.0;
+  lg.ymax = 2.0e12;
+  lg.zmin = 0.0;
+  lg.zmax = 1.0;
+
+  ncycshow = 1000;
+  ncycend = 1e9;
+  nprin1d = 1e9;
+  nprin2d = 1e9;
+  nprin3d = 1e9;
+  endtime = 2.0e4;
+  tprin1d = 1.0e99;
+  tprin2d = 2.0e2;
+  tprin3d = 1.0e99;
+```
+
+In setupCWB() in setup.cpp:
+
+```
+  tmin = 1.0e4;
+  tmax = 1.0e9;
+
+  stars[0].mdot = 1.0e-6*msol/yr;
+  stars[0].vinf = 2.0e8;
+  stars[0].xpos = -5.0e11;
+  stars[0].ypos = 0.0;
+  stars[0].zpos = 0.0;
+
+  stars[1].mdot = 1.0e-6*msol/yr;
+  stars[1].vinf = 2.0e8;
+  stars[1].xpos = 5.0e11;
+  stars[1].ypos = 0.0;
+  stars[1].zpos = 0.0;
+
+  tamb = 1.0e4;         // K
+  avgmassamb = 1.0e-24; // g
+  remapi = 10;
+  ```
+
+In star.h:
+
+```
+const int nstars = 2;
+```
+
+3. Compile and run the code:
+
+```
+> make clean
+> make
+> ./arwen 
+Initial time = 0; dt = 12.41; endtime = 2e+04
+ncycle = 1000; time = 9418; dt = 9.483
+ncycle = 2000; time = 1.976e+04; dt = 10.78
+ Adjusting dt for endtime: t = 1.999e+04; dt = 10.78; endtime = 2e+04; new dt = 6.164
+Target reached, total number of steps = 2023
+That took 75.58 seconds; total number of steps = 2023; cycles/s = 26.77; cells/s = 1.071e+06
+```
+
+The following density structure is obtained.
+
+![CWB 2D density image](cwb_2d_rho_0100.png)
+
+
