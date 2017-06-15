@@ -117,10 +117,15 @@ ffmpeg -r 25 -i sod_2d_pre_%04d.png -vcodec h264 -y -pix_fmt yuv420p sod_2d_pre.
 <!-- [comment]: # -->
 <!-- ([![Alt text](https://img.youtube.com/vi/lZtHi5yg_a4/0.jpg)](https://www.youtube.com/watch?v=lZtHi5yg_a4)) -->
 
-
+<!-- Youtube videos can be embedded with a static frame:
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=lZtHi5yg_a4"
 target="_blank"><img src="http://img.youtube.com/vi/lZtHi5yg_a4/0.jpg"
-alt="SOD 2D video" width="240" height="180" border="0" /></a>
+alt="SOD 2D video" width="240" height="180" border="0" /></a> -->
+
+A video of the interaction is available on [youtube](https://www.youtube.com/watch?v=lZtHi5yg_a4).
+
+
+***
 
 
 ### 2D Colliding Winds Binary
