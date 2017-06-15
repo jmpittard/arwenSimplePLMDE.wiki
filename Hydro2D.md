@@ -107,7 +107,10 @@ ffmpeg -r 25 -i sod_2d_pre_%04d.png -vcodec h264 -y -pix_fmt yuv420p sod_2d_pre.
 
 <video src="sod_2d_pre.mp4" poster="sod_2d_pre_0000.png" width="604" height="568" controls preload></video>
 
+[youtube link:](https://youtu.be/lZtHi5yg_a4)
 
-### 2D Sod Shock Tube
+[![Alt text](https://img.youtube.com/vi/lZtHi5yg_a4/0.jpg)](https://www.youtube.com/watch?v=lZtHi5yg_a4)
+
+### 2D Colliding Winds Binary
 
 ![CWB 2D density image](cwb_2d_rho_0010.png)
