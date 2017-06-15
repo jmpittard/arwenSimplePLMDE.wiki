@@ -120,7 +120,7 @@ ffmpeg -r 25 -i sod_2d_pre_%04d.png -vcodec h264 -y -pix_fmt yuv420p sod_2d_pre.
 
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=lZtHi5yg_a4"
 target="_blank"><img src="http://img.youtube.com/vi/lZtHi5yg_a4/0.jpg"
-alt="SOD 2D video" width="180" height="180" border="10" /></a>
+alt="SOD 2D video" width="240" height="180" border="0" /></a>
 
 
 ### 2D Colliding Winds Binary
