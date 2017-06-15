@@ -24,16 +24,16 @@ This is a step-by-step introduction to run the 2D Sod shock tube test problem wi
 
    In constants.h:
 
-   ```
+```
 #define NDIM 2                // First, define the number of dimensions
 
 const int imax = 100;         // number of zones in 1st direction
 const int jmax = 100;         // number of zones in 2nd direction
-   ```
+```
 
    In setup() in setup.cpp:
 
-   ```
+```
   problem = "SOD";
 
   lg.geom = "XYZ";
@@ -63,8 +63,7 @@ const int jmax = 100;         // number of zones in 2nd direction
   tprin1d = 0.1;
   tprin2d = 1.0e99;
   tprin3d = 1.0e99;
-
-   ```
+```
 
 4. Build and run the code.
 
@@ -119,7 +118,9 @@ ffmpeg -r 25 -i sod_2d_pre_%04d.png -vcodec h264 -y -pix_fmt yuv420p sod_2d_pre.
 <!-- ([![Alt text](https://img.youtube.com/vi/lZtHi5yg_a4/0.jpg)](https://www.youtube.com/watch?v=lZtHi5yg_a4)) -->
 
 
-
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=lZtHi5yg_a4"
+target="_blank"><img src="http://img.youtube.com/vi/lZtHi5yg_a4/0.jpg"
+alt="SOD 2D video" width="240" height="180" border="10" /></a>
 
 
 ### 2D Colliding Winds Binary
