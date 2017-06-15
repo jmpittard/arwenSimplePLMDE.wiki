@@ -22,7 +22,7 @@ This is a step-by-step introduction to run the 2D Sod shock tube test problem wi
    x=[0.0,1.0], y=[0.0,1.0]. The edge of the high pressure region has a radius
    of 0.5 from the origin.
 
-In constants.h:
+   In constants.h:
 
 ```
 #define NDIM 2                // First, define the number of dimensions
@@ -91,14 +91,14 @@ which behave like solid walls. Multiple shocks and rarefactions are
 created as the simulation evolves. Due to the numerical viscosity
 inherent in the code the flow will eventually damp, if run for long enough.
 
+<!-- ![Animated gif of SOD 2D pressure evolution](sod_2d_pre.gif) -->
+![SOD 2D pressure evolution](sod_2d_pre_0054.png)
+
 5. Create an animated gif from the .png files using [imagemajick's](https://www.imagemagick.org/script/index.php) convert:
 
 ```
 convert -delay 0 -loop 0 sod_2d_pre_*.png sod_2d_pre.gif
 ```
-
-<!-- ![Animated gif of SOD 2D pressure evolution](sod_2d_pre.gif) -->
-![SOD 2D pressure evolution](sod_2d_pre_0054.png)
 
 Create an mp4 movie file from the .png files using ffmpeg:
 
