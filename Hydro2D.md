@@ -24,16 +24,16 @@ This is a step-by-step introduction to run the 2D Sod shock tube test problem wi
 
    In constants.h:
 
-```
+   ```
 #define NDIM 2                // First, define the number of dimensions
 
 const int imax = 100;         // number of zones in 1st direction
 const int jmax = 100;         // number of zones in 2nd direction
-```
+   ```
 
    In setup() in setup.cpp:
 
-```
+   ```
   problem = "SOD";
 
   lg.geom = "XYZ";
@@ -64,7 +64,7 @@ const int jmax = 100;         // number of zones in 2nd direction
   tprin2d = 1.0e99;
   tprin3d = 1.0e99;
 
-```
+   ```
 
 4. Build and run the code.
 
