@@ -31,7 +31,7 @@ const int imax = 100;         // number of zones in 1st direction
 const int jmax = 100;         // number of zones in 2nd direction
 ```
 
-In setup() in setup.cpp:
+   In setup() in setup.cpp:
 
 ```
   problem = "SOD";
@@ -72,7 +72,7 @@ In setup() in setup.cpp:
 > make
 ```
 
-The code will print information as it runs, and finish with diagnostic information like cells/second.
+   The code will print information as it runs, and finish with diagnostic information like cells/second.
 
 ```
 > ./arwen
@@ -86,10 +86,11 @@ Target reached, total number of steps = 4130
 That took 30.45 seconds; total number of steps = 4130; cycles/s = 135.6; cells/s = 1.356e+06
 ```
 
-The high pressure region expands and reflects off the grid boundaries,
-which behave like solid walls. Multiple shocks and rarefactions are
-created as the simulation evolves. Due to the numerical viscosity
-inherent in the code the flow will eventually damp, if run for long enough.
+   The high pressure region expands and reflects off the grid
+   boundaries, which behave like solid walls. Multiple shocks and
+   rarefactions are created as the simulation evolves. Due to the
+   numerical viscosity inherent in the code the flow will eventually
+   damp, if run for long enough.
 
 <!-- ![Animated gif of SOD 2D pressure evolution](sod_2d_pre.gif) -->
 ![SOD 2D pressure evolution](sod_2d_pre_0054.png)
@@ -100,7 +101,7 @@ inherent in the code the flow will eventually damp, if run for long enough.
 convert -delay 0 -loop 0 sod_2d_pre_*.png sod_2d_pre.gif
 ```
 
-Create an mp4 movie file from the .png files using ffmpeg:
+   Create an mp4 movie file from the .png files using ffmpeg:
 
 ```
 ffmpeg -r 25 -i sod_2d_pre_%04d.png -vcodec h264 -y -pix_fmt yuv420p sod_2d_pre.mp4
@@ -116,6 +117,9 @@ ffmpeg -r 25 -i sod_2d_pre_%04d.png -vcodec h264 -y -pix_fmt yuv420p sod_2d_pre.
 
 <!-- [comment]: # -->
 <!-- ([![Alt text](https://img.youtube.com/vi/lZtHi5yg_a4/0.jpg)](https://www.youtube.com/watch?v=lZtHi5yg_a4)) -->
+
+
+
 
 
 ### 2D Colliding Winds Binary
@@ -137,7 +141,7 @@ binary (CWB) test problem with Arwen. For simplicity, the GNU C++ compiler (defa
    All grid boundaries allow outflow except the r=0 boundary. The grid contains 200x200 cells over a size
    z=[-1.0e12,1.0e12] cm, r=[0.0,2.0e12] cm.
    
-In constants.h:
+   In constants.h:
 
 ```
 #define NDIM 2                // First, define the number of dimensions
@@ -146,7 +150,7 @@ const int imax = 200;         // number of zones in 1st direction
 const int jmax = 200;         // number of zones in 2nd direction
 ```
 
-In setup() in setup.cpp:
+   In setup() in setup.cpp:
 
 ```
   problem = "CWB";
@@ -183,7 +187,7 @@ In setup() in setup.cpp:
   tprin3d = 1.0e99;
 ```
 
-In setupCWB() in setup.cpp:
+   In setupCWB() in setup.cpp:
 
 ```
   tmin = 1.0e4;
@@ -206,7 +210,7 @@ In setupCWB() in setup.cpp:
   remapi = 10;
   ```
 
-In star.h:
+   In star.h:
 
 ```
 const int nstars = 2;
@@ -226,11 +230,11 @@ Target reached, total number of steps = 2023
 That took 75.58 seconds; total number of steps = 2023; cycles/s = 26.77; cells/s = 1.071e+06
 ```
 
-The following density structure is obtained.
+   The following density structure is obtained.
 
 ![CWB 2D density image](cwb_2d_rho_0100.png)
 
-Create an .mp4 file of the evolution:
+   Create an .mp4 file of the evolution:
 
 ```
 ffmpeg -r 25 -i cwb_2d_rho_%04d.png -vcodec h264 -y -pix_fmt yuv420p cwb_2d_rho.mp4
