@@ -284,7 +284,7 @@ In setupWBB() in setup.cpp:
   stars[0].ypos = 0.0;
   stars[0].zpos = 0.0;
 
-  ramb = 1.0e-26;    // g/cm^-3
+  ramb = 1.0e-24;    // g/cm^-3
   tamb = 1.0e4;      // K
   uamb = 0.0;
   avgmassamb = 1.0e-24; // g
